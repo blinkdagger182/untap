@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Event on Untap</title><link rel="stylesheet" href="style.css">
+<meta name="apple-itunes-app" content="app-id=6843743558">
+<style>
+.card{border:1px solid #2a2a2e;border-radius:16px;padding:18px;margin:20px 0}
+.btn{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:600;text-decoration:none;margin-top:12px}
+.primary{background:#fff;color:#0b0b0d}.secondary{border:1px solid #2a2a2e}
+</style></head><body><main>
+<header><img src="icon.png" alt=""><a href="index.html">Untap</a></header>
+<div class="card">
+  <p class="muted" id="kind">Event</p>
+  <h1 id="title" style="margin:4px 0">Join this event on Untap</h1>
+  <p id="when"></p>
+  <p class="muted" id="where"></p>
+</div>
+<a class="btn primary" id="open" href="#">Open in Untap</a>
+<a class="btn secondary" href="https://apps.apple.com/app/id6843743558">Get Untap on the App Store</a>
+<p class="muted" style="margin-top:20px">Untap is a free app for finding local TCG pods and store events.</p>
+<script>
+(function () {
+  var id = new URLSearchParams(location.search).get("id") || "";
+  if (!/^[0-9a-f-]{36}$/i.test(id)) { document.getElementById("open").style.display = "none"; return; }
+  var deep = "untap://event/" + id.toLowerCase();
+  document.getElementById("open").href = deep;
+  // Try the app straight away; if it isn't installed, the page stays put with the App Store button.
+  setTimeout(function () { location.href = deep; }, 300);
+
+  var base = "https://qyjosneouikpzfbuditr.supabase.co/rest/v1/events";
+  var key = "sb_publishable_SkcdIqAwNH7R03VRCVkZyA_RgcUzGuj";
+  fetch(base + "?select=title,starts_at,venue_name,city,kind&id=eq." + id, { headers: { apikey: key } })
+    .then(function (r) { return r.json(); })
+    .then(function (rows) {
+      var e = rows && rows[0]; if (!e) return;
+      document.title = e.title + " · Untap";
+      document.getElementById("title").textContent = e.title;
+      document.getElementById("kind").textContent = (e.kind || "event").replace(/^./, function (c) { return c.toUpperCase(); });
+      document.getElementById("when").textContent = new Date(e.starts_at).toLocaleString("en-MY", { timeZone: "Asia/Kuala_Lumpur", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+      document.getElementById("where").textContent = [e.venue_name, e.city].filter(Boolean).join(", ");
+    })
+    .catch(function () {});
+})();
+</script>
+</main></body></html>
