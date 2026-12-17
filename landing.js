@@ -72,7 +72,7 @@
   // Hero phones loop while on screen.
   const hero = [...document.querySelectorAll(".hero .dev")].map((d) => new Phone(d));
   hero.forEach((p) => { const v = p.views[p.cur]; if (v.dataset.v === "chat") v.querySelectorAll(".chat .who,.chat .bub").forEach((b) => b.classList.add("in")); });
-  if (!reduce) {
+  if (!reduce && hero.length) {
     const stage = document.getElementById("stage");
     let inView = false;
     const sync = () => hero.forEach((p) => {
