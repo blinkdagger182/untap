@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.riskcreatives.untap",
+      "sha256_cert_fingerprints": [
+        "91:B4:C7:24:C5:DC:4D:A0:C3:18:BB:27:D1:47:1E:47:AA:11:7C:D0:21:C8:80:2E:64:D8:08:11:55:08:24:F7",
+        "C0:31:63:32:11:CF:68:B1:32:D5:CB:6C:58:45:4C:FD:62:DF:FA:D8:4D:81:D0:46:E3:A3:D7:24:ED:4A:6F:A3"
+      ]
+    }
+  }
+]

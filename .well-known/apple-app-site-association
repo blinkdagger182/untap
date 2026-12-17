@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8H5C9P92ZB.com.riskcreatives.untap"],
+        "components": [
+          { "/": "/e", "comment": "Event links: getuntap.app/e?id=…" },
+          { "/": "/e.html", "comment": "Older event links" }
+        ]
+      }
+    ]
+  }
+}

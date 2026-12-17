@@ -1,11 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Event on Untap</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Event on Untap</title><link rel="stylesheet" href="/style.css">
 <meta name="apple-itunes-app" content="app-id=6843743558">
+<meta property="og:title" content="Join this event on Untap"><meta property="og:image" content="https://getuntap.app/icon.png">
 <style>
-.card{border:1px solid #2a2a2e;border-radius:16px;padding:18px;margin:20px 0}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0}
 .btn{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:600;text-decoration:none;margin-top:12px}
-.primary{background:#fff;color:#0b0b0d}.secondary{border:1px solid #2a2a2e}
+.primary{background:var(--text);color:var(--bg)}.secondary{border:1px solid var(--line);color:var(--text)}
+.hide{display:none}
 </style></head><body><main>
-<header><img src="icon.png" alt=""><a href="index.html">Untap</a></header>
+<header><img src="/icon.png" alt=""><a href="/">Untap</a></header>
 <div class="card">
   <p class="muted" id="kind">Event</p>
   <h1 id="title" style="margin:4px 0">Join this event on Untap</h1>
@@ -13,27 +15,47 @@
   <p class="muted" id="where"></p>
 </div>
 <a class="btn primary" id="open" href="#">Open in Untap</a>
-<a class="btn secondary" href="https://apps.apple.com/app/id6843743558">Get Untap on the App Store</a>
+<a class="btn secondary hide" id="ios" href="https://apps.apple.com/app/id6843743558">Get Untap on the App Store</a>
+<a class="btn secondary hide" id="android" href="#">Get Untap on Google Play</a>
+<p class="muted hide" id="android-soon" style="text-align:center;margin-top:12px">Untap for Android is coming soon to Google Play.</p>
+<p class="muted" id="after" style="margin-top:16px">Install Untap, open it, and this event opens straight away so you can join.</p>
 <p class="muted" style="margin-top:20px">Untap is a free app for finding local TCG pods and store events.</p>
 <script>
 (function () {
-  var id = new URLSearchParams(location.search).get("id") || "";
-  if (!/^[0-9a-f-]{36}$/i.test(id)) { document.getElementById("open").style.display = "none"; return; }
-  var deep = "untap://event/" + id.toLowerCase();
-  document.getElementById("open").href = deep;
-  // Try the app straight away; if it isn't installed, the page stays put with the App Store button.
-  setTimeout(function () { location.href = deep; }, 300);
+  // Flip to true once Untap is public on Google Play.
+  var PLAY_LIVE = false;
+  var pkg = "com.riskcreatives.untap";
+  var q = new URLSearchParams(location.search);
+  var id = (q.get("id") || "").toLowerCase();
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+  if (!/^[0-9a-f-]{36}$/.test(id)) { document.getElementById("open").style.display = "none"; document.getElementById("after").style.display = "none"; }
+  var deep = id ? "untap://event/" + id + "?join=1" : "untap://";
+  var play = "https://play.google.com/store/apps/details?id=" + pkg + (id ? "&referrer=" + encodeURIComponent("event=" + id) : "");
+  var openBtn = document.getElementById("open");
+  // Android: open the app if it's there, otherwise Google Play (which hands the event to the app on first open).
+  openBtn.href = android && PLAY_LIVE
+    ? "intent://event/" + id + "?join=1#Intent;scheme=untap;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end"
+    : deep;
+  document.getElementById("android").href = play;
+  if (ios || !android) document.getElementById("ios").classList.remove("hide");
+  if (android) document.getElementById(PLAY_LIVE ? "android" : "android-soon").classList.remove("hide");
+  if (!PLAY_LIVE && android) document.getElementById("after").style.display = "none";
 
-  var base = "https://qyjosneouikpzfbuditr.supabase.co/rest/v1/events";
+  var base = "https://qyjosneouikpzfbuditr.supabase.co/rest/v1";
   var key = "sb_publishable_SkcdIqAwNH7R03VRCVkZyA_RgcUzGuj";
-  fetch(base + "?select=title,starts_at,venue_name,city,kind&id=eq." + id, { headers: { apikey: key } })
+  var h = { apikey: key, "Content-Type": "application/json" };
+  if (!id) return;
+  // Remember this event for a day, so a fresh install can open it (the app asks once, then it's deleted).
+  fetch(base + "/rpc/remember_link", { method: "POST", headers: h, body: JSON.stringify({ p_event: id }) }).catch(function () {});
+  fetch(base + "/events?select=title,starts_at,venue_name,city,kind&id=eq." + id, { headers: h })
     .then(function (r) { return r.json(); })
     .then(function (rows) {
       var e = rows && rows[0]; if (!e) return;
       document.title = e.title + " · Untap";
       document.getElementById("title").textContent = e.title;
       document.getElementById("kind").textContent = (e.kind || "event").replace(/^./, function (c) { return c.toUpperCase(); });
-      document.getElementById("when").textContent = new Date(e.starts_at).toLocaleString("en-MY", { timeZone: "Asia/Kuala_Lumpur", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+      document.getElementById("when").textContent = new Date(e.starts_at).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
       document.getElementById("where").textContent = [e.venue_name, e.city].filter(Boolean).join(", ");
     })
     .catch(function () {});
