@@ -125,3 +125,5 @@
     document.querySelectorAll(".shead, .feat, .final, .marquee").forEach((el) => { el.classList.add("rv"); rv.observe(el); });
   }
 })();
+// Open the FAQ answer a link points at (e.g. support.html#delete-account).
+if (location.hash) { const d = document.querySelector(location.hash); if (d && d.tagName === "DETAILS") d.open = true; }
