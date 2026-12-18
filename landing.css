@@ -299,8 +299,8 @@ footer{padding:70px 20px 50px}
   .hero .copy{display:flex;flex-direction:column;align-items:center}
   .badges,.proof{justify-content:center}
   .stage{height:560px;margin-top:10px;max-width:520px;width:100%;justify-self:center}
-  .dev.ios{left:50%;margin-left:-235px;--s:.8;scale:.8;transform-origin:50% 0}
-  .dev.android{right:auto;left:50%;margin-left:-60px;scale:.74;transform-origin:50% 0;top:40px}
+  .dev.ios{left:50%;margin-left:-224px;--s:.8;scale:.8;transform-origin:50% 0}
+  .dev.android{right:auto;left:50%;margin-left:-49px;scale:.74;transform-origin:50% 0;top:40px}
   .f1{left:0;bottom:40px} .f2{right:0;top:0}
   .howgrid{grid-template-columns:minmax(0,1fr)}
   .sticky{display:none}
@@ -312,8 +312,8 @@ footer{padding:70px 20px 50px}
 @media (max-width:560px){
   .lnk{display:none}
   .stage{height:470px}
-  .dev.ios{margin-left:-196px;scale:.66}
-  .dev.android{margin-left:-46px;scale:.6;top:36px}
+  .dev.ios{margin-left:-219px;scale:.66}
+  .dev.android{margin-left:-69px;scale:.6;top:36px}
   .f1{display:none} .f2{font-size:12px;max-width:170px;padding:10px 12px}
   .blob{filter:blur(36px)}
   section.how,section.feats{padding-top:80px}
