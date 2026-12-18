@@ -19,7 +19,8 @@
       this.dev = dev; this.scr = dev.querySelector(".scr");
       this.views = Object.fromEntries([...dev.querySelectorAll(".view")].map((v) => [v.dataset.v, v]));
       this.tapEl = dev.querySelector(".tap"); this.toastEl = dev.querySelector(".toast");
-      this.cur = ORDER[+dev.dataset.start || 0]; this.token = 0;
+      this.order = dev.dataset.order ? dev.dataset.order.split(",") : ORDER;
+      this.cur = this.order[+dev.dataset.start || 0]; this.token = 0;
     }
     show(name) {
       if (name === this.cur) return;
@@ -29,7 +30,7 @@
       this.reset(nv); nv.classList.add("on"); this.cur = name;
     }
     reset(v) {
-      v.classList.remove("joined", "pressed", "accepted");
+      v.classList.remove("joined", "pressed", "accepted", "lit");
       v.querySelectorAll(".chat .in").forEach((b) => b.classList.remove("in"));
     }
     async tap(sel, t) {
@@ -56,13 +57,14 @@
       }
       if (name === "chat") { await wait(500); await this.chat(t); await wait(1300); }
       if (name === "inbox") { await wait(1000); await this.tap(".inv .join", t); v.classList.add("accepted"); await wait(1300); }
+      if (name === "profile") { await wait(500); v.classList.add("lit"); await wait(1500); await this.tap(".proom", t); await wait(1600); }
     }
     async loop() {
       const t = ++this.token;
       while (t === this.token) {
         await this.play(this.cur, t);
         if (t !== this.token) return;
-        this.show(ORDER[(ORDER.indexOf(this.cur) + 1) % ORDER.length]);
+        this.show(this.order[(this.order.indexOf(this.cur) + 1) % this.order.length]);
         await wait(500);
       }
     }
