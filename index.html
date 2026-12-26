@@ -11,7 +11,8 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Untap: find a TCG pod near you"><meta name="twitter:description" content="Your next game is tonight. Find local TCG pods and store events, join in one tap, and chat with your table. Free."><meta name="twitter:image" content="https://getuntap.app/assets/og.jpg"><meta name="twitter:image:alt" content="Untap: your next game is tonight. Find TCG pods and store events near you.">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="landing.css?v=grid1"></head>
+<link rel="stylesheet" href="landing.css?v=live7"><link rel="stylesheet" href="live.css?v=live7"><noscript><style>.hold,.dock,.say{display:none}#stage{height:auto!important;padding:36px 0!important}#phone{position:static!important;transform:none!important;margin:auto;width:fit-content}</style></noscript>
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
@@ -25,7 +26,7 @@
   <div class="rooms left" aria-hidden="true"><img class="r1" src="assets/room-aiman.webp" width="720" height="683" alt=""><img class="r2" src="assets/room-mei.webp" width="720" height="683" alt=""></div>
   <div class="rooms right" aria-hidden="true"><img class="r1" src="assets/room-sofia.webp" width="720" height="683" alt=""><img class="r2" src="assets/room-arjun.webp" width="720" height="683" alt=""></div>
   <div class="copy">
-    <h1>Find a table<br>near you for<br><span class="type" id="type" aria-label="your next game."><span id="typed">your next game.</span></span></h1>
+    <h1>Find a table<br>near you for<br><span class="vh">your next game.</span><span class="type" id="type" aria-hidden="true"><span id="typed">your next game.</span></span></h1>
     <div class="act">
       <div class="cta"><a class="btn big" href="https://apps.apple.com/app/id6843743558" data-store="ios">Download for iPhone</a><small data-note>Free. Android is coming soon.</small></div>
       <p>Join a local pod or store event in one tap, then plan it in the group chat. For Magic, Pokémon, Lorcana, One Piece and more.</p>
@@ -33,16 +34,14 @@
   </div>
 </section>
 
-<section class="sheet" id="how">
-  <header class="head"><div><span class="kick">How it works</span><h2>From “anyone playing?”<br><em>to sitting down.</em></h2></div><p>The whole app in a minute, on its real screens. Tap a step to jump to it.</p></header>
-  <figure class="player">
-    <video id="film" poster="assets/how-poster.jpg" preload="metadata" muted playsinline controls width="1920" height="1080" aria-label="Walkthrough of the Untap app: find, join, chat, arrive, Quick Join, host and profile. The steps are captioned on screen; there is no sound.">
-      <source src="assets/how-it-works-tall.mp4" type="video/mp4" media="(max-width:860px)">
-      <source src="assets/how-it-works.mp4" type="video/mp4">
-    </video>
-    <button class="playbtn" id="play" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Watch the walkthrough</button>
-  </figure>
-  <div class="chaps" id="chaps" role="group" aria-label="Jump to a step"></div>
+<section class="sheet how" id="how">
+  <header class="head"><div><span class="kick">How it works</span><h2>From “anyone playing?”<br><em>to sitting down.</em></h2></div><p>Find a pod, plan it, turn up and play. Tap a step to jump to it.</p></header>
+  <div class="stage" id="stage">
+    <div class="left"><div class="say" id="say"></div>
+    <div class="dock" id="chaps" role="group" aria-label="Jump to a step"></div></div>
+    <div id="phone" aria-hidden="true"><noscript><div class="phone"><img src="assets/app-join.webp" alt="" width="640" height="1392"></div></noscript></div>
+    <button class="hold" id="hold" type="button" aria-pressed="false" aria-label="Pause animations"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="p1" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="p2" d="M8 5v14l11-7z"/></svg></button>
+  </div>
 </section>
 
 <section class="games" aria-label="Games on Untap"><span class="mono">Games you can play</span><div class="mq"><div class="track">
@@ -54,19 +53,14 @@
   <header class="head"><div><span class="kick">Features</span><h2>What you can do<br><em>with Untap</em></h2></div><p>Everything you need to find, join and host a game is free.</p></header>
   <div class="tabs">
     <div class="tablist" role="tablist" aria-label="Features">
-      <button role="tab" id="t0" aria-controls="p0" aria-selected="true"><b>Join in one tap</b><span>See the time, distance and seats left before you leave the house.</span></button>
-      <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1"><b>Quick Join</b><span>Say what you play and how far you'll go. Untap finds a table and holds your seat.</span></button>
-      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><b>A chat for every pod</b><span>Sort out decks, brackets and who's bringing the spare precon.</span></button>
-      <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><b>Host your own</b><span>A store, a café or your place. Search for it, set the seats, done.</span></button>
-      <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><b>Check in on arrival</b><span>Your table pass knows when you get there.</span></button>
+      <button role="tab" id="t0" aria-controls="panel" aria-selected="true"><b>Join in one tap</b><span>See the time, distance and seats left before you leave the house.</span></button>
+      <button role="tab" id="t1" aria-controls="panel" aria-selected="false" tabindex="-1"><b>Quick Join</b><span>Say what you play and how far you'll go. Untap finds a table and holds your seat.</span></button>
+      <button role="tab" id="t2" aria-controls="panel" aria-selected="false" tabindex="-1"><b>A chat for every pod</b><span>Sort out decks, brackets and who's bringing the spare precon.</span></button>
+      <button role="tab" id="t3" aria-controls="panel" aria-selected="false" tabindex="-1"><b>Host your own</b><span>A store, a café or your place. Search for it, set the seats, done.</span></button>
+      <button role="tab" id="t4" aria-controls="panel" aria-selected="false" tabindex="-1"><b>Check in on arrival</b><span>Your table pass knows when you get there.</span></button>
     </div>
-    <div class="panels">
-      <div role="tabpanel" id="p0" aria-labelledby="t0" class="on"><div class="phone"><img src="assets/app-join.webp" alt="Untap showing three pods near Kuala Lumpur, one marked Going" width="640" height="1392" loading="lazy"></div></div>
-      <div role="tabpanel" id="p1" aria-labelledby="t1"><div class="phone"><img src="assets/app-quick.webp" alt="Quick Join with a match found and a button to accept and hold the seat" width="640" height="1392" loading="lazy"></div></div>
-      <div role="tabpanel" id="p2" aria-labelledby="t2"><div class="phone"><img src="assets/app-chat.webp" alt="Group chat for a Commander pod" width="640" height="1392" loading="lazy"></div></div>
-      <div role="tabpanel" id="p3" aria-labelledby="t3"><div class="phone"><img src="assets/app-host.webp" alt="Creating an event with a real place picked for the venue" width="640" height="1392" loading="lazy"></div></div>
-      <div role="tabpanel" id="p4" aria-labelledby="t4"><div class="phone"><img src="assets/app-pass.webp" alt="Table pass for a Commander pod" width="640" height="1392" loading="lazy"></div></div>
-    </div>
+    <p class="tabsay" id="tabsay" aria-hidden="true"></p>
+    <div class="panels" role="tabpanel" id="panel" aria-labelledby="t0"><p class="vh" id="tabalt"></p><div id="fphone" aria-hidden="true"><noscript><div class="phone"><img src="assets/app-quick.webp" alt="" width="640" height="1392"></div></noscript></div></div>
   </div>
 </section>
 
@@ -104,4 +98,4 @@
   <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="child-safety.html">Child safety</a></nav>
   <small>© 2026 Risk Creatives. Game names and logos are trademarks of their respective owners.</small>
 </div></footer>
-<script src="landing.js?v=grid1" defer></script></body></html>
+<script src="landing.js?v=live7" defer></script><script src="live.js?v=live7" defer></script></body></html>

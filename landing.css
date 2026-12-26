@@ -35,6 +35,7 @@ a{color:inherit}
 .copy{position:relative;z-index:2;width:min(600px,100%)}
 .type{color:var(--green);display:inline-block;min-height:1.1em;white-space:nowrap}
 .type::after{content:"";display:inline-block;width:3px;height:.92em;margin-left:5px;background:var(--green);vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+.type.busy::after{animation:none}
 @keyframes blink{50%{opacity:0}}
 .act{display:flex;gap:30px;margin-top:34px;align-items:flex-start}
 .cta{flex:none;display:grid;gap:10px;justify-items:start}
@@ -49,16 +50,6 @@ small{font-size:14px;color:var(--mute)}
 .sheet{width:min(var(--w),100%);margin:0 auto;border-inline:1px solid var(--line);border-bottom:1px solid var(--line)}
 .head{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:end;padding:104px 32px 48px}
 .head>p{color:var(--mute);font-size:18px;max-width:36ch}
-.player{position:relative;border-block:1px solid var(--line);background:#fff}
-.player video{width:100%;aspect-ratio:16/9;background:#FAFAFA}
-.playbtn{position:absolute;left:50%;bottom:9%;translate:-50% 0;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px 0 22px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:500 16px var(--sans);cursor:pointer;box-shadow:0 16px 36px -14px rgba(0,0,0,.5)}
-.playbtn svg{color:var(--lime)}.playbtn:hover{background:#000}
-.playbtn[hidden]{display:none}
-.chaps{display:grid;grid-template-columns:repeat(7,1fr)}
-.chaps button{appearance:none;background:none;border:0;border-left:1px solid var(--line);padding:16px 14px 18px;min-height:64px;text-align:left;font:500 15px/1.3 var(--sans);color:var(--ink);cursor:pointer;position:relative}
-.chaps button:first-child{border-left:0}
-.chaps button time{display:block;font:400 13px var(--mono);color:var(--mute);margin-bottom:3px}
-.chaps button:hover{background:#fff}.chaps button.on{background:var(--wash);color:var(--deep)}
 
 .games{width:min(var(--w),100%);margin:0 auto;border-inline:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:32px;padding:26px 0 26px 32px;overflow:hidden}
 .games .mono{font-size:14px;color:var(--mute);flex:none}
@@ -79,8 +70,6 @@ small{font-size:14px;color:var(--mute)}
 .tablist [aria-selected=true]{background:#fff;box-shadow:inset 2px 0 var(--green)}
 .tablist [aria-selected=true] b{color:var(--green)}
 .panels{position:relative;height:640px;overflow:hidden;background:repeating-linear-gradient(135deg,#E3E8E2 0 1px,transparent 1px 7px),#F6F8F5}
-.panels>div{position:absolute;inset:0;display:grid;justify-items:center;padding-top:56px;visibility:hidden;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
-.panels>.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
 .phone{width:min(350px,76vw);height:max-content;padding:10px;border-radius:56px;background:#101211;box-shadow:0 0 0 1px #2B302C inset,0 40px 70px -30px rgba(12,45,16,.45)}
 .phone img{border-radius:46px;width:100%}
 
@@ -124,12 +113,9 @@ footer{border-top:1px solid var(--line)}
   .left .r2{left:-66px;bottom:0}.right .r2{right:-66px;bottom:0}
   .act{flex-direction:column-reverse;gap:26px;margin-top:22px}.act p{border:0;padding:0;font-size:17px}
   .head{grid-template-columns:1fr;gap:16px;padding:68px 20px 32px}
-  .chaps{display:flex;overflow-x:auto}.chaps button{flex:none;padding-right:26px}
-  .player video{aspect-ratio:4/5}.playbtn{position:static;translate:none;width:100%;border-radius:0;justify-content:center}
   .games{padding-left:20px;gap:18px;flex-direction:column;align-items:flex-start}.mq{width:100%}
   .tabs{grid-template-columns:1fr}.tablist{border-right:0;border-bottom:1px solid var(--line)}
   .tablist button{padding:18px 20px}.tablist button:not([aria-selected=true]) span{display:none}
-  .panels{height:560px;padding:0}.panels>div{padding-top:36px}
   .people{grid-template-columns:1fr 1fr}.people figure:nth-child(3){border-left:0}.people figure:nth-child(n+3){border-top:1px solid var(--line)}
   .faq{grid-template-columns:1fr}.faq .head{padding-bottom:28px}.qs{border-left:0;border-top:1px solid var(--line)}
   summary{padding:20px 60px 20px 20px}summary::after{right:20px;top:15px}details p{padding:0 20px 24px}
